@@ -1,0 +1,1418 @@
+/* Sales Landing Page Styles — Faithful reproduction of ABT Maruti Sales */
+
+.sales-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.sales-section.is-white {
+  background-color: #FFFFFF;
+}
+
+.sales-section.is-slate {
+  background-color: #F8FAFC;
+}
+
+.sales-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ms-blue);
+  margin: 0 0 8px 0;
+}
+
+.sales-eyebrow.is-red {
+  color: var(--ms-red);
+}
+
+.sales-eyebrow.is-light-blue {
+  color: #60A5FA;
+}
+
+.sales-section-title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+  margin: 0 0 10px 0;
+}
+
+@media (min-width: 640px) {
+  .sales-section-title {
+    font-size: 36px;
+  }
+}
+
+.sales-section-subtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #64748B;
+  margin: 0;
+}
+
+/* Hero Carousel */
+.sales-hero {
+  position: relative;
+  min-height: 540px;
+  overflow: hidden;
+  background-color: #020617;
+}
+
+@media (min-width: 1024px) {
+  .sales-hero {
+    min-height: 620px;
+  }
+}
+
+.sales-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.sales-hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.sales-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sales-hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.sales-hero-content-wrap {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding-top: 48px;
+  padding-bottom: 84px;
+}
+
+@media (min-width: 1024px) {
+  .sales-hero-content-wrap {
+    min-height: 620px;
+  }
+}
+
+.sales-hero-inner {
+  max-width: 660px;
+}
+
+.sales-hero-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.sales-hero-badge.red {
+  background-color: rgba(227, 27, 35, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #FECACA;
+}
+
+.sales-hero-badge.blue {
+  background-color: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  color: #DBEAFE;
+}
+
+.sales-hero-badge.silver {
+  background-color: rgba(203, 213, 225, 0.16);
+  border: 1px solid rgba(203, 213, 225, 0.35);
+  color: #F1F5F9;
+}
+
+.sales-hero-title {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0 0 18px 0;
+}
+
+@media (min-width: 640px) {
+  .sales-hero-title {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sales-hero-title {
+    font-size: 60px;
+  }
+}
+
+.sales-hero-body {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #CBD5E1;
+  margin: 0 0 28px 0;
+  max-width: 560px;
+}
+
+@media (min-width: 640px) {
+  .sales-hero-body {
+    font-size: 18px;
+  }
+}
+
+.sales-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sales-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border-radius: 10px;
+  background-color: var(--ms-red);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -6px rgba(227, 27, 35, 0.45);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sales-hero-btn-primary:hover {
+  background-color: var(--ms-red-dark);
+}
+
+.sales-hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease;
+}
+
+.sales-hero-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sales-hero-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.sales-hero-controls-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sales-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.sales-hero-dot {
+  height: 6px;
+  width: 14px;
+  border-radius: 9999px;
+  border: 0;
+  padding: 0;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.sales-hero-dot.is-active {
+  width: 32px;
+  background-color: #FFFFFF;
+}
+
+.sales-hero-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.sales-hero-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(15, 23, 42, 0.55);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease;
+}
+
+.sales-hero-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Fleet Lineup Section */
+.sales-fleet-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 1024px) {
+  .sales-fleet-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sales-channel-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 12px;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  align-self: flex-start;
+}
+
+.sales-channel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sales-channel-tab:hover {
+  color: #0F172A;
+}
+
+.sales-channel-tab.is-arena-active {
+  background-color: var(--ms-blue);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0, 72, 153, 0.24);
+}
+
+.sales-channel-tab.is-nexa-active {
+  background-color: var(--nexa-black);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(11, 15, 23, 0.28);
+}
+
+.sales-cars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .sales-cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sales-cars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sales-car-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.sales-car-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.12);
+  border-color: #CBD5E1;
+}
+
+.sales-car-media {
+  position: relative;
+  height: 208px;
+  background-color: #F1F5F9;
+  overflow: hidden;
+}
+
+.sales-car-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.sales-car-card:hover .sales-car-img {
+  transform: scale(1.03);
+}
+
+.sales-car-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background-color: var(--ms-blue);
+}
+
+.sales-car-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sales-car-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ms-red);
+  margin: 0 0 6px 0;
+}
+
+.sales-car-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 18px 0;
+}
+
+.sales-car-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sales-spec-box {
+  background-color: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.sales-spec-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 4px;
+}
+
+.sales-spec-value {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.sales-car-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: var(--ms-blue);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.sales-car-cta:hover {
+  background-color: var(--ms-blue-dark);
+}
+
+/* NEXA Portfolio Dark Panel */
+.sales-nexa-panel {
+  background: linear-gradient(145deg, #0B0F17 0%, #0A1C2A 100%);
+  border-radius: 24px;
+  padding: 28px;
+  color: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  .sales-nexa-panel {
+    padding: 36px;
+  }
+}
+
+.sales-nexa-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 768px) {
+  .sales-nexa-panel-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sales-nexa-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nexa-silver);
+  margin: 0 0 6px 0;
+}
+
+.sales-nexa-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.sales-nexa-hint {
+  font-size: 13px;
+  color: #94A3B8;
+  margin: 0;
+}
+
+.sales-car-card.is-nexa {
+  background-color: rgba(15, 23, 42, 0.72);
+  border-color: rgba(203, 213, 225, 0.16);
+}
+
+.sales-car-card.is-nexa:hover {
+  border-color: rgba(203, 213, 225, 0.36);
+}
+
+.sales-car-card.is-nexa .sales-car-badge {
+  background-color: rgba(11, 15, 23, 0.85);
+  border: 1px solid rgba(203, 213, 225, 0.3);
+}
+
+.sales-car-card.is-nexa .sales-car-tag {
+  color: var(--nexa-silver);
+}
+
+.sales-car-card.is-nexa .sales-car-name {
+  color: #FFFFFF;
+}
+
+.sales-car-card.is-nexa .sales-spec-box {
+  background-color: rgba(30, 41, 59, 0.65);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.sales-car-card.is-nexa .sales-spec-value {
+  color: #F8FAFC;
+}
+
+.sales-car-card.is-nexa .sales-car-cta {
+  background-color: #FFFFFF;
+  color: var(--nexa-black);
+}
+
+.sales-car-card.is-nexa .sales-car-cta:hover {
+  background-color: #E2E8F0;
+}
+
+/* Offers & Finance + EMI Calculator */
+.sales-offers-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 1024px) {
+  .sales-offers-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sales-placeholder-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+  align-self: flex-start;
+}
+
+.sales-offers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .sales-offers-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sales-offer-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.sales-offer-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sales-offer-badge.is-blue {
+  background-color: #EFF6FF;
+  color: var(--ms-blue);
+}
+
+.sales-offer-badge.is-red {
+  background-color: #FEF2F2;
+  color: var(--ms-red);
+}
+
+.sales-offer-badge.is-slate {
+  background-color: #F1F5F9;
+  color: #334155;
+}
+
+.sales-offer-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 10px 0;
+}
+
+.sales-offer-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748B;
+  margin: 0 0 20px 0;
+  flex: 1;
+}
+
+.sales-offer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ms-blue);
+  text-decoration: none;
+}
+
+.sales-offer-link:hover {
+  text-decoration: underline;
+}
+
+/* EMI Calculator Card */
+.sales-calc-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 8px 28px -8px rgba(15, 23, 42, 0.06);
+}
+
+@media (min-width: 1024px) {
+  .sales-calc-card {
+    padding: 36px;
+  }
+}
+
+.sales-calc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .sales-calc-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 40px;
+  }
+}
+
+.sales-calc-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 10px 0;
+}
+
+.sales-calc-subtitle {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748B;
+  margin: 0 0 24px 0;
+}
+
+.sales-emi-output-box {
+  background: linear-gradient(135deg, #004899 0%, #0A2240 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.sales-emi-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #BFDBFE;
+  margin: 0 0 6px 0;
+}
+
+.sales-emi-value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 8px 0;
+}
+
+.sales-emi-value span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #CBD5E1;
+}
+
+.sales-emi-note {
+  font-size: 12px;
+  color: #93C5FD;
+  margin: 0;
+}
+
+.sales-calc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sales-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sales-slider-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.sales-slider-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ms-blue);
+}
+
+.sales-range-input {
+  width: 100%;
+  accent-color: var(--ms-blue);
+  cursor: pointer;
+}
+
+.sales-range-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #94A3B8;
+  margin-top: 4px;
+}
+
+.sales-calc-selects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .sales-calc-selects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sales-select-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.sales-select-control {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Why ABT Maruti + Testimonials */
+.sales-why-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px auto;
+}
+
+.sales-advantages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 640px) {
+  .sales-advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sales-advantages-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sales-adv-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.sales-adv-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.sales-adv-icon.blue {
+  background-color: #EFF6FF;
+  color: var(--ms-blue);
+}
+
+.sales-adv-icon.red {
+  background-color: #FEF2F2;
+  color: var(--ms-red);
+}
+
+.sales-adv-icon.slate {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+.sales-adv-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 8px 0;
+}
+
+.sales-adv-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #64748B;
+  margin: 0;
+}
+
+.sales-testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .sales-testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sales-testimonial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.sales-stars {
+  display: flex;
+  gap: 4px;
+  color: #F59E0B;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.sales-quote {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #334155;
+  margin: 0 0 20px 0;
+}
+
+.sales-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sales-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: #EFF6FF;
+  color: var(--ms-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sales-author-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+
+.sales-author-role {
+  font-size: 12px;
+  color: #64748B;
+  margin: 0;
+}
+
+/* Showrooms & Service Centres */
+.sales-showrooms-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 1024px) {
+  .sales-showrooms-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sales-showrooms-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .sales-showrooms-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sales-showrooms-grid.is-two-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sales-showroom-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.sales-showroom-media {
+  height: 168px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background-color: #F1F5F9;
+}
+
+.sales-showroom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sales-showroom-phone-link {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+}
+
+.sales-showroom-phone-link:hover {
+  text-decoration: underline;
+}
+
+.sales-showroom-map-link {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ms-blue);
+  text-decoration: none;
+}
+
+.sales-showroom-map-link:hover {
+  text-decoration: underline;
+}
+
+.sales-showroom-card.is-dark .sales-showroom-map-link {
+  color: #93C5FD;
+}
+
+.sales-showroom-card.is-dark {
+  background-color: var(--nexa-navy);
+  border-color: rgba(203, 213, 225, 0.14);
+  color: #FFFFFF;
+}
+
+.sales-showroom-badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 10px 0;
+}
+
+.sales-showroom-name {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  color: #0F172A;
+}
+
+.sales-showroom-card.is-dark .sales-showroom-name {
+  color: #FFFFFF;
+}
+
+.sales-showroom-address {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #64748B;
+  margin: 0 0 18px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.sales-showroom-card.is-dark .sales-showroom-address {
+  color: #94A3B8;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.sales-showroom-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.sales-showroom-card.is-dark .sales-showroom-meta {
+  color: #CBD5E1;
+}
+
+.sales-showroom-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dual Enquiry Forms */
+.sales-forms-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 1024px) {
+  .sales-forms-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sales-form-card {
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+}
+
+.sales-form-card.is-dark {
+  background: linear-gradient(155deg, #061528 0%, #020617 100%);
+  color: #FFFFFF;
+}
+
+.sales-form-card.is-light {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: #0F172A;
+}
+
+.sales-form-title {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+}
+
+.sales-form-subtitle {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 24px 0;
+  color: #94A3B8;
+}
+
+.sales-form-card.is-light .sales-form-subtitle {
+  color: #64748B;
+}
+
+.sales-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .sales-form-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sales-form-group {
+  margin-bottom: 16px;
+}
+
+.sales-form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #E2E8F0;
+}
+
+.sales-form-card.is-light .sales-form-label {
+  color: #334155;
+}
+
+.sales-input,
+.sales-select,
+.sales-textarea {
+  width: 100%;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sales-form-card.is-light .sales-input,
+.sales-form-card.is-light .sales-select,
+.sales-form-card.is-light .sales-textarea {
+  background-color: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+.sales-input:focus,
+.sales-select:focus,
+.sales-textarea:focus {
+  border-color: var(--ms-blue);
+  box-shadow: 0 0 0 3px rgba(0, 72, 153, 0.14);
+}
+
+.sales-textarea {
+  resize: vertical;
+}
+
+.sales-submit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sales-submit-btn.is-red {
+  background-color: var(--ms-red);
+}
+
+.sales-submit-btn.is-red:hover {
+  background-color: var(--ms-red-dark);
+}
+
+.sales-submit-btn.is-navy {
+  background-color: var(--tv-dark-blue);
+}
+
+.sales-submit-btn.is-navy:hover {
+  background-color: var(--tv-dark-blue-hover);
+}
+
+/* Car Details Modal */
+.sales-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.sales-modal-dialog {
+  width: 100%;
+  max-width: 560px;
+  background-color: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.35);
+  position: relative;
+}
+
+.sales-modal-media {
+  position: relative;
+  height: 240px;
+  background-color: #F1F5F9;
+}
+
+.sales-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sales-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 0;
+  background-color: #FFFFFF;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.16);
+}
+
+.sales-modal-body {
+  padding: 24px 28px 28px;
+}
+
+.sales-modal-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sales-modal-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ms-red);
+  margin: 0 0 4px 0;
+}
+
+.sales-modal-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+
+.sales-modal-channel-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: #FEF2F2;
+  color: var(--ms-red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sales-modal-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 640px) {
+  .sales-modal-specs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sales-modal-listed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid #F1F5F9;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #64748B;
+}
+
+.sales-modal-listed strong {
+  color: #0F172A;
+}
+
+.sales-modal-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--ms-blue);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sales-modal-cta:hover {
+  background-color: var(--ms-blue-dark);
+}
