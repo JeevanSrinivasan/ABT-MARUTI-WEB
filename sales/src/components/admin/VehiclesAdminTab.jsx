@@ -22,6 +22,47 @@ const INITIAL_NEW_CAR = {
   image: '',
 };
 
+function extractNumericSpec(rawValue, allowDecimal = true) {
+  const pattern = allowDecimal ? /\d+(?:\.\d+)?/ : /\d+/;
+  const match = String(rawValue || '').match(pattern);
+  return match ? match[0] : '';
+}
+
+function formatWithUnit(rawNumber, unit, fallbackNumber) {
+  const clean = extractNumericSpec(rawNumber, unit !== 'cc') || fallbackNumber;
+  return `${clean} ${unit}`;
+}
+
+function UnitNumberInput({
+  value,
+  onChange,
+  unit,
+  placeholder,
+  allowDecimal = true,
+}) {
+  const handleChange = (e) => {
+    const raw = e.target.value;
+    const cleaned = allowDecimal
+      ? raw.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1')
+      : raw.replace(/\D/g, '');
+    onChange(cleaned);
+  };
+
+  return (
+    <div className="admin-unit-wrap">
+      <input
+        type="text"
+        inputMode={allowDecimal ? 'decimal' : 'numeric'}
+        className="admin-unit-input tabular-nums"
+        placeholder={placeholder}
+        value={value}
+        onChange={handleChange}
+      />
+      <span className="admin-unit-suffix">{unit}</span>
+    </div>
+  );
+}
+
 export function VehiclesAdminTab({
   arenaCars,
   nexaCars,
@@ -58,9 +99,9 @@ export function VehiclesAdminTab({
       badge: newCar.channel,
       tag: newCar.tag.trim() || 'Hatchback',
       variant: newCar.variant.trim() || 'Standard',
-      mileage: newCar.mileage.trim() || '21.0 km/l',
-      engine: newCar.engine.trim() || '1197 cc',
-      power: newCar.power.trim() || '88 bhp',
+      mileage: formatWithUnit(newCar.mileage, 'km/l', '21.0'),
+      engine: formatWithUnit(newCar.engine, 'cc', '1197'),
+      power: formatWithUnit(newCar.power, 'bhp', '88.5'),
       listedDate: newCar.listedDate.trim() || todayFormatted,
       image: newCar.image.trim() || FALLBACK_SALES_CAR_IMAGE,
       fallbackImage: FALLBACK_SALES_CAR_IMAGE,
@@ -74,7 +115,12 @@ export function VehiclesAdminTab({
 
   const openCarEditor = (channel, index, car) => {
     setEditingTarget({ channel, index });
-    setDraftCar({ ...car });
+    setDraftCar({
+      ...car,
+      mileage: extractNumericSpec(car.mileage),
+      engine: extractNumericSpec(car.engine, false),
+      power: extractNumericSpec(car.power),
+    });
     window.requestAnimationFrame(() => {
       editorRef.current?.scrollIntoView({
         behavior: 'smooth',
@@ -122,6 +168,9 @@ export function VehiclesAdminTab({
       name: draftCar.name.trim(),
       channel: targetChannel,
       badge: targetChannel,
+      mileage: formatWithUnit(draftCar.mileage, 'km/l', '21.0'),
+      engine: formatWithUnit(draftCar.engine, 'cc', '1197'),
+      power: formatWithUnit(draftCar.power, 'bhp', '88.5'),
     };
 
     if (originalChannel === targetChannel) {
@@ -233,38 +282,30 @@ export function VehiclesAdminTab({
             </div>
             <div className="admin-field">
               <label className="admin-label">Mileage</label>
-              <input
-                type="text"
-                className="admin-input"
-                placeholder="e.g. 24.8 km/l"
+              <UnitNumberInput
+                unit="km/l"
+                placeholder="e.g. 24.8"
                 value={newCar.mileage}
-                onChange={(e) =>
-                  setNewCar({ ...newCar, mileage: e.target.value })
-                }
+                onChange={(val) => setNewCar({ ...newCar, mileage: val })}
               />
             </div>
             <div className="admin-field">
               <label className="admin-label">Engine</label>
-              <input
-                type="text"
-                className="admin-input"
-                placeholder="e.g. 1197 cc"
+              <UnitNumberInput
+                unit="cc"
+                placeholder="e.g. 1197"
+                allowDecimal={false}
                 value={newCar.engine}
-                onChange={(e) =>
-                  setNewCar({ ...newCar, engine: e.target.value })
-                }
+                onChange={(val) => setNewCar({ ...newCar, engine: val })}
               />
             </div>
             <div className="admin-field">
               <label className="admin-label">Power</label>
-              <input
-                type="text"
-                className="admin-input"
-                placeholder="e.g. 88.5 bhp"
+              <UnitNumberInput
+                unit="bhp"
+                placeholder="e.g. 88.5"
                 value={newCar.power}
-                onChange={(e) =>
-                  setNewCar({ ...newCar, power: e.target.value })
-                }
+                onChange={(val) => setNewCar({ ...newCar, power: val })}
               />
             </div>
             <div className="admin-field">
@@ -535,35 +576,34 @@ export function VehiclesAdminTab({
               </div>
               <div className="admin-field">
                 <label className="admin-label">Mileage</label>
-                <input
-                  type="text"
-                  className="admin-input"
+                <UnitNumberInput
+                  unit="km/l"
+                  placeholder="e.g. 24.8"
                   value={draftCar.mileage}
-                  onChange={(e) =>
-                    setDraftCar({ ...draftCar, mileage: e.target.value })
+                  onChange={(val) =>
+                    setDraftCar({ ...draftCar, mileage: val })
                   }
                 />
               </div>
               <div className="admin-field">
                 <label className="admin-label">Engine</label>
-                <input
-                  type="text"
-                  className="admin-input"
+                <UnitNumberInput
+                  unit="cc"
+                  placeholder="e.g. 1197"
+                  allowDecimal={false}
                   value={draftCar.engine}
-                  onChange={(e) =>
-                    setDraftCar({ ...draftCar, engine: e.target.value })
+                  onChange={(val) =>
+                    setDraftCar({ ...draftCar, engine: val })
                   }
                 />
               </div>
               <div className="admin-field">
                 <label className="admin-label">Power</label>
-                <input
-                  type="text"
-                  className="admin-input"
+                <UnitNumberInput
+                  unit="bhp"
+                  placeholder="e.g. 88.5"
                   value={draftCar.power}
-                  onChange={(e) =>
-                    setDraftCar({ ...draftCar, power: e.target.value })
-                  }
+                  onChange={(val) => setDraftCar({ ...draftCar, power: val })}
                 />
               </div>
             </div>

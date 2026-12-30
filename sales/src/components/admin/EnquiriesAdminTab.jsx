@@ -65,7 +65,7 @@ export function EnquiriesAdminTab({
   const cards = [
     {
       key: 'sales',
-      pill: 'Sales · Arena & Nexa',
+      pill: 'Sales',
       pillBg: 'rgba(0, 72, 153, 0.92)',
       bannerClass: 'is-sales',
       icon: 'fa-solid fa-car',
